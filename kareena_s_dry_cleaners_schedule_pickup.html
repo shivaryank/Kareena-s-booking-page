@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Schedule Pickup | Kareena's Dry Cleaners - Piska Nagri, Ranchi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans for crisp brand typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#112240',
+              deep: '#0F2342',
+              light: '#1C355E',
+            },
+            cream: {
+              DEFAULT: '#FAF9F6',
+              soft: '#F4F3EE',
+            },
+            gold: {
+              DEFAULT: '#F4C430',
+              soft: '#FDE68A',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            brand: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth micro-interactions and custom transitions */
+    body {
+      background-color: #FAF9F6;
+      color: #112240;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .step-panel {
+      animation: fadeSlideIn 0.25s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hide default calendar input icon overlay while keeping it clickable */
+    #customDateInput::-webkit-calendar-picker-indicator {
+      opacity: 0;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased">
+
+  <!-- =========================================================
+       TOP ANNOUNCEMENT BAR
+       ========================================================= -->
+  <div class="bg-navy-deep text-gold text-center px-3 py-2.5 text-xs sm:text-sm font-semibold tracking-wide">
+    20% Off for New Customers &bull; Free Pickup &amp; Delivery in Piska Nagri, Ranchi
+  </div>
+
+  <!-- =========================================================
+       HEADER / BRAND BAR
+       ========================================================= -->
+  <header class="bg-white border-b border-gray-200/80 sticky top-0 z-30">
+    <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="flex flex-col leading-none select-none" aria-label="Kareena's Dry Cleaners Home">
+        <span class="font-brand text-2xl font-extrabold tracking-tight text-navy">KAREENA'S</span>
+        <span class="text-[10px] font-bold tracking-[0.22em] text-navy/70 mt-0.5 uppercase">Dry Cleaners</span>
+      </a>
+
+      <!-- Hamburger Menu Button -->
+      <button
+        id="menuToggleBtn"
+        type="button"
+        class="p-2.5 rounded-xl text-navy hover:bg-cream-soft active:scale-95 transition"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MOBILE NAVIGATION DRAWER
+       ========================================================= -->
+  <div id="drawerBackdrop" class="fixed inset-0 bg-navy/50 backdrop-blur-[2px] z-40 hidden opacity-0 transition-opacity duration-200"></div>
+  <aside
+    id="mobileDrawer"
+    class="fixed top-0 right-0 h-full w-72 max-w-[85vw] bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-250 ease-out flex flex-col"
+    aria-label="Navigation Drawer"
+  >
+    <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+      <div>
+        <div class="font-brand font-extrabold text-lg text-navy leading-none">KAREENA'S</div>
+        <div class="text-[10px] font-bold tracking-[0.2em] text-navy/60 mt-1 uppercase">Dry Cleaners</div>
+      </div>
+      <button id="menuCloseBtn" type="button" class="p-2 rounded-lg text-gray-500 hover:bg-gray-100" aria-label="Close menu">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="p-4 flex flex-col gap-2 flex-1">
+      <button type="button" data-action="scroll-booking" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-navy bg-cream hover:bg-cream-soft transition flex items-center gap-3">
+        <svg class="w-5 h-5 text-navy/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+        </svg>
+        Schedule Pickup
+      </button>
+
+      <button type="button" data-action="open-prices" class="w-full text-left px-4 py-3 rounded-xl font-semibold text-navy hover:bg-cream-soft transition flex items-center gap-3">
+        <svg class="w-5 h-5 text-navy/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+        </svg>
+        Services &amp; Rates
+      </button>
+
+      <a href="tel:+917013268710" class="w-full px-4 py-3 rounded-xl font-semibold text-navy hover:bg-cream-soft transition flex items-center gap-3">
+        <svg class="w-5 h-5 text-navy/70" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+        </svg>
+        Call 7013268710
+      </a>
+
+      <a href="https://wa.me/917013268710?text=Hi%20Kareena's%20Dry%20Cleaners,%20I%20would%20like%20to%20schedule%20a%20pickup." target="_blank" rel="noopener noreferrer" class="w-full px-4 py-3 rounded-xl font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 transition flex items-center gap-3">
+        <svg class="w-5 h-5 text-emerald-600" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.37 1.47.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.56.34.07.12.07.7-.17 1.38z" />
+        </svg>
+        WhatsApp Us
+      </a>
+    </nav>
+
+    <div class="p-4 border-t border-gray-100 text-xs text-gray-500">
+      <p class="font-semibold text-navy">Check Post, Piska Nagri</p>
+      <p>Ranchi, Jharkhand</p>
+      <p class="mt-1">Kareenacare.ranchi@gmail.com</p>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       MAIN CONTENT / BOOKING CARD
+       ========================================================= -->
+  <main id="top" class="flex-1 w-full max-w-lg mx-auto px-3 sm:px-4 py-5 sm:py-7">
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-200/80 overflow-hidden">
+
+      <!-- Card Header -->
+      <div class="px-5 pt-5 pb-3 flex items-center justify-between">
+        <h1 class="text-xl sm:text-2xl font-bold text-navy tracking-tight">Schedule Pickup</h1>
+        <button
+          id="viewPricesBtn"
+          type="button"
+          class="text-sm font-semibold text-navy underline underline-offset-4 decoration-navy/50 hover:decoration-navy transition"
+        >
+          View prices
+        </button>
+      </div>
+
+      <!-- Inline Message / Alert Box (Replaces browser alert) -->
+      <div id="formAlert" class="hidden mx-5 mb-3 px-4 py-3 rounded-xl text-sm font-medium border flex items-start gap-2.5">
+        <span id="formAlertText"></span>
+      </div>
+
+      <!-- 3-Step Progress Stepper -->
+      <div id="stepperContainer" class="px-5 pb-5">
+        <div class="flex items-center">
+          <!-- Back Arrow -->
+          <button
+            id="backStepBtn"
+            type="button"
+            class="w-9 h-9 -ml-2 mr-1 rounded-full flex items-center justify-center text-navy hover:bg-cream-soft transition disabled:opacity-30 disabled:pointer-events-none"
+            aria-label="Go back a step"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+
+          <!-- Steps Row -->
+          <div class="flex-1 grid grid-cols-3 gap-2 text-center">
+            <!-- Step 1 -->
+            <button type="button" data-goto-step="1" class="step-indicator flex flex-col items-center group">
+              <div id="stepCircle1" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 transition">
+                1
+              </div>
+              <span id="stepLabel1" class="text-xs font-semibold mt-1.5 transition">Details</span>
+            </button>
+
+            <!-- Step 2 -->
+            <button type="button" data-goto-step="2" class="step-indicator flex flex-col items-center group">
+              <div id="stepCircle2" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 transition">
+                2
+              </div>
+              <span id="stepLabel2" class="text-xs font-semibold mt-1.5 transition">Slot</span>
+            </button>
+
+            <!-- Step 3 -->
+            <button type="button" data-goto-step="3" class="step-indicator flex flex-col items-center group">
+              <div id="stepCircle3" class="w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 transition">
+                3
+              </div>
+              <span id="stepLabel3" class="text-xs font-semibold mt-1.5 transition">Service</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-gray-100"></div>
+
+      <!-- =====================================================
+           STEP 1: CUSTOMER DETAILS
+           ===================================================== -->
+      <section id="step1Panel" class="step-panel p-5 space-y-4">
+        <div>
+          <h2 class="text-base font-bold text-navy">Where should we come?</h2>
+          <p class="text-sm text-gray-500 mt-0.5">Enter your details for free doorstep pickup in Piska Nagri, Ranchi.</p>
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label for="customerName" class="block text-xs font-semibold text-navy uppercase tracking-wider mb-1.5">Full Name *</label>
+            <input
+              id="customerName"
+              type="text"
+              placeholder="e.g. Rahul Verma"
+              class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition text-sm"
+              autocomplete="name"
+            />
+          </div>
+
+          <div>
+            <label for="customerPhone" class="block text-xs font-semibold text-navy uppercase tracking-wider mb-1.5">Mobile Number (10-digit) *</label>
+            <div class="flex">
+              <span class="inline-flex items-center px-3.5 rounded-l-xl border border-r-0 border-gray-300 bg-cream text-navy/80 text-sm font-semibold">+91</span>
+              <input
+                id="customerPhone"
+                type="tel"
+                inputmode="numeric"
+                maxlength="10"
+                placeholder="9876543210"
+                class="w-full px-4 py-3 rounded-r-xl border border-gray-300 bg-white text-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition text-sm"
+                autocomplete="tel"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="customerAddress" class="block text-xs font-semibold text-navy uppercase tracking-wider mb-1.5">Full Pickup Address *</label>
+            <textarea
+              id="customerAddress"
+              rows="3"
+              placeholder="House/Flat No., Street, Piska Nagri, Ranchi, Jharkhand"
+              class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition text-sm resize-none"
+              autocomplete="street-address"
+            ></textarea>
+          </div>
+
+          <div>
+            <label for="customerLandmark" class="block text-xs font-semibold text-navy uppercase tracking-wider mb-1.5">Landmark / Gate Notes <span class="text-gray-400 font-normal normal-case">(optional)</span></label>
+            <input
+              id="customerLandmark"
+              type="text"
+              placeholder="e.g. Near Check Post, opposite SBI ATM"
+              class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition text-sm"
+            />
+          </div>
+        </div>
+
+        <button
+          id="toStep2Btn"
+          type="button"
+          class="w-full mt-2 py-3.5 px-5 rounded-xl bg-navy text-white font-semibold text-sm sm:text-base hover:bg-navy-light active:scale-[0.99] transition shadow-sm"
+        >
+          Continue to Slot &rarr;
+        </button>
+      </section>
+
+      <!-- =====================================================
+           STEP 2: PICKUP DATE & TIME SLOT
+           ===================================================== -->
+      <section id="step2Panel" class="step-panel hidden p-5 space-y-5">
+        <!-- Date Selector -->
+        <div>
+          <h2 class="text-base font-bold text-navy mb-3">When should we pick up?</h2>
+          <div class="flex items-stretch gap-2.5">
+            <button
+              id="dateTodayBtn"
+              type="button"
+              class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm border-2 transition"
+            >
+              Today
+            </button>
+
+            <button
+              id="dateTomorrowBtn"
+              type="button"
+              class="flex-1 py-3 px-4 rounded-xl font-semibold text-sm border-2 transition"
+            >
+              Tomorrow
+            </button>
+
+            <!-- Custom Calendar Picker Trigger -->
+            <div class="relative">
+              <button
+                id="dateCalendarBtn"
+                type="button"
+                class="h-full px-3.5 rounded-xl border-2 border-gray-200 bg-white text-navy hover:border-navy/40 transition flex items-center justify-center"
+                title="Pick a custom date"
+                aria-label="Pick a custom date"
+              >
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                </svg>
+              </button>
+              <input
+                id="customDateInput"
+                type="date"
+                aria-label="Select pickup date"
+                class="opacity-0 absolute inset-0 w-full h-full cursor-pointer"
+              />
+            </div>
+          </div>
+          <p id="selectedDateDisplay" class="text-xs font-medium text-navy/70 mt-2"></p>
+        </div>
+
+        <!-- Time Slots Heading -->
+        <div>
+          <h3 class="text-base font-bold text-navy">Pickup time slot</h3>
+          <p class="text-sm text-gray-500 mt-0.5">Tap a window &mdash; we will confirm on WhatsApp or phone.</p>
+        </div>
+
+        <!-- Morning Group -->
+        <div class="bg-cream rounded-2xl p-3.5 space-y-2.5 border border-gray-200/60">
+          <div class="flex items-center gap-2 px-1 pb-0.5">
+            <!-- Sun Icon -->
+            <svg class="w-5 h-5 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <span class="font-bold text-navy text-sm sm:text-base">Morning</span>
+          </div>
+
+          <button type="button" data-slot="11:30–12:30" class="slot-card w-full text-left bg-white rounded-xl p-4 border-2 border-gray-200/80 hover:border-navy/40 transition">
+            <div class="font-bold text-navy text-base">11:30–12:30</div>
+            <div class="text-xs text-gray-500 mt-0.5">Requested window &mdash; pending confirmation</div>
+          </button>
+
+          <button type="button" data-slot="12:30–1:00" class="slot-card w-full text-left bg-white rounded-xl p-4 border-2 border-gray-200/80 hover:border-navy/40 transition">
+            <div class="font-bold text-navy text-base">12:30–1:00</div>
+            <div class="text-xs text-gray-500 mt-0.5">Requested window &mdash; pending confirmation</div>
+          </button>
+
+          <button type="button" data-slot="1:00–3:00" class="slot-card w-full text-left bg-white rounded-xl p-4 border-2 border-gray-200/80 hover:border-navy/40 transition">
+            <div class="font-bold text-navy text-base">1:00–3:00</div>
+            <div class="text-xs text-gray-500 mt-0.5">Requested window &mdash; pending confirmation</div>
+          </button>
+        </div>
+
+        <!-- Evening Group -->
+        <div class="bg-cream rounded-2xl p-3.5 space-y-2.5 border border-gray-200/60">
+          <div class="flex items-center gap-2 px-1 pb-0.5">
+            <!-- Moon Icon -->
+            <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+            <span class="font-bold text-navy text-sm sm:text-base">Evening</span>
+          </div>
+
+          <button type="button" data-slot="3:00–4:00" class="slot-card w-full text-left bg-white rounded-xl p-4 border-2 border-gray-200/80 hover:border-navy/40 transition">
+            <div class="font-bold text-navy text-base">3:00–4:00</div>
+            <div class="text-xs text-gray-500 mt-0.5">Requested window &mdash; pending confirmation</div>
+          </button>
+
+          <button type="button" data-slot="4:00–5:00" class="slot-card w-full text-left bg-white rounded-xl p-4 border-2 border-gray-200/80 hover:border-navy/40 transition">
+            <div class="font-bold text-navy text-base">4:00–5:00</div>
+            <div class="text-xs text-gray-500 mt-0.5">Requested window &mdash; pending confirmation</div>
+          </button>
+
+          <button type="button" data-slot="5:00–6:00" class="slot-card w-full text-left bg-white rounded-xl p-4 border-2 border-gray-200/80 hover:border-navy/40 transition">
+            <div class="font-bold text-navy text-base">5:00–6:00</div>
+            <div class="text-xs text-gray-500 mt-0.5">Requested window &mdash; pending confirmation</div>
+          </button>
+
+          <p class="text-xs text-gray-500 px-1 pt-1">These pickup windows run in the evening.</p>
+        </div>
+
+        <button
+          id="toStep3Btn"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-xl bg-navy text-white font-semibold text-sm sm:text-base hover:bg-navy-light active:scale-[0.99] transition shadow-sm"
+        >
+          Continue to Service &rarr;
+        </button>
+      </section>
+
+      <!-- =====================================================
+           STEP 3: SERVICE SELECTION
+           ===================================================== -->
+      <section id="step3Panel" class="step-panel hidden p-5 space-y-5">
+        <div>
+          <h2 class="text-base font-bold text-navy">What do you need?</h2>
+          <p class="text-sm text-gray-500 mt-0.5">Select one or more services for this pickup.</p>
+        </div>
+
+        <!-- 3 Selectable Service Cards -->
+        <div class="grid grid-cols-3 gap-2.5">
+          <button
+            type="button"
+            data-service="Dry Clean"
+            class="service-pill py-4 px-2 rounded-xl border-2 border-gray-200 bg-white text-navy font-semibold text-sm hover:border-navy/40 transition flex flex-col items-center justify-center gap-1.5"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6l2 4h3l-1 6h-2v8H7v-8H5L4 7h3l2-4z" />
+            </svg>
+            <span>Dry Clean</span>
+          </button>
+
+          <button
+            type="button"
+            data-service="Laundry"
+            class="service-pill py-4 px-2 rounded-xl border-2 border-gray-200 bg-white text-navy font-semibold text-sm hover:border-navy/40 transition flex flex-col items-center justify-center gap-1.5"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 4h14a1 1 0 011 1v14a1 1 0 01-1 1H5a1 1 0 01-1-1V5a1 1 0 011-1zm7 12a4 4 0 100-8 4 4 0 000 8zm-4-9h.01M11 7h.01" />
+            </svg>
+            <span>Laundry</span>
+          </button>
+
+          <button
+            type="button"
+            data-service="Shoes"
+            class="service-pill py-4 px-2 rounded-xl border-2 border-gray-200 bg-white text-navy font-semibold text-sm hover:border-navy/40 transition flex flex-col items-center justify-center gap-1.5"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16c0 1.1.9 2 2 2h14a2 2 0 002-2v-1c0-1.1-.9-2-2-2h-2l-3-5h-3l-2 4H6l-3 2v2z" />
+            </svg>
+            <span>Shoes</span>
+          </button>
+        </div>
+
+        <!-- Optional Garment Notes -->
+        <div>
+          <label for="garmentNotes" class="block text-xs font-semibold text-navy uppercase tracking-wider mb-1.5">
+            Estimated Items / Special Notes <span class="text-gray-400 font-normal normal-case">(optional)</span>
+          </label>
+          <textarea
+            id="garmentNotes"
+            rows="3"
+            placeholder="e.g. 2 suits, 1 silk saree, 1 pair white sneakers"
+            class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white text-navy placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-navy/20 focus:border-navy transition text-sm resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Compact Summary Preview -->
+        <div class="bg-cream rounded-xl p-3.5 text-xs text-navy/80 space-y-1 border border-gray-200/70">
+          <div class="flex justify-between gap-2">
+            <span class="text-gray-500">Customer:</span>
+            <span id="summaryPreviewName" class="font-semibold text-right truncate"></span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-gray-500">Pickup Slot:</span>
+            <span id="summaryPreviewSlot" class="font-semibold text-right"></span>
+          </div>
+        </div>
+
+        <!-- Auto-Open WhatsApp Toggle & Notice -->
+        <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-3">
+            <div class="text-xs font-semibold text-emerald-950">
+              Auto-open WhatsApp alert to 7013268710
+            </div>
+            <label class="inline-flex items-center cursor-pointer shrink-0">
+              <input id="autoOpenWaToggle" type="checkbox" checked class="sr-only peer" />
+              <div class="w-10 h-6 bg-gray-300 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-emerald-500/40 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600 relative"></div>
+            </label>
+          </div>
+          <p id="autoOpenWaNotice" class="text-[11px] leading-relaxed text-emerald-900/80">
+            WhatsApp will open automatically with your pickup summary ready to send. If a mobile browser or popup blocker delays or blocks it, tap the button on the next screen for one-tap Send.
+          </p>
+        </div>
+
+        <button
+          id="submitBookingBtn"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-xl bg-navy text-white font-semibold text-sm sm:text-base hover:bg-navy-light active:scale-[0.99] transition shadow-sm flex items-center justify-center gap-2"
+        >
+          <span id="submitBtnText">Confirm Pickup Request</span>
+        </button>
+      </section>
+
+      <!-- =====================================================
+           CONFIRMATION SCREEN
+           ===================================================== -->
+      <section id="confirmationPanel" class="step-panel hidden p-6 text-center space-y-5">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+
+        <div>
+          <h2 class="text-xl font-bold text-navy">Pickup Request Received!</h2>
+          <p class="text-sm text-gray-500 mt-1">
+            Booking ID: <span id="confirmBookingId" class="font-bold text-navy"></span>
+          </p>
+          <p id="storageStatusBadge" class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-medium bg-cream text-navy/80 border border-gray-200">
+            Saved to database
+          </p>
+          <div id="whatsappPopupFallbackNotice" class="hidden mt-3 px-3.5 py-2.5 rounded-xl text-xs font-medium bg-amber-50 text-amber-900 border border-amber-200 text-left">
+            WhatsApp did not open automatically (common if your browser or popup blocker delays external apps). Tap <strong>Open WhatsApp Alert</strong> below for one-tap Send.
+          </div>
+        </div>
+
+        <!-- Summary Box -->
+        <div class="text-left bg-cream rounded-2xl p-4 space-y-2.5 text-sm border border-gray-200/70">
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-500 shrink-0">Name</span>
+            <span id="confirmName" class="font-semibold text-navy text-right"></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-500 shrink-0">Mobile</span>
+            <span id="confirmPhone" class="font-semibold text-navy text-right"></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-500 shrink-0">Address</span>
+            <span id="confirmAddress" class="font-semibold text-navy text-right"></span>
+          </div>
+          <div class="border-t border-gray-200/80 my-1"></div>
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-500 shrink-0">Date</span>
+            <span id="confirmDate" class="font-semibold text-navy text-right"></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-500 shrink-0">Time Slot</span>
+            <span id="confirmSlot" class="font-semibold text-navy text-right"></span>
+          </div>
+          <div class="flex justify-between gap-3">
+            <span class="text-gray-500 shrink-0">Services</span>
+            <span id="confirmServices" class="font-semibold text-navy text-right"></span>
+          </div>
+          <div id="confirmNotesRow" class="hidden flex justify-between gap-3">
+            <span class="text-gray-500 shrink-0">Notes</span>
+            <span id="confirmNotes" class="font-medium text-navy/80 text-right"></span>
+          </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="space-y-2.5 pt-1">
+          <a
+            id="confirmWhatsappBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-5 rounded-xl bg-emerald-600 text-white font-semibold text-sm sm:text-base hover:bg-emerald-700 transition shadow-sm flex items-center justify-center gap-2"
+          >
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.26 1.64 2.04 1.13 1.01 2.08 1.32 2.37 1.47.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.56.34.07.12.07.7-.17 1.38z" />
+            </svg>
+            <span id="confirmWhatsappBtnLabel">Open WhatsApp Alert</span>
+          </a>
+
+          <button
+            id="bookAnotherBtn"
+            type="button"
+            class="w-full py-3 px-5 rounded-xl border-2 border-gray-200 bg-white text-navy font-semibold text-sm hover:bg-cream transition"
+          >
+            Book Another Pickup
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       FOOTER (DEEP NAVY, MATCHING REFERENCE)
+       ========================================================= -->
+  <footer class="bg-navy-deep text-white mt-auto">
+    <div class="max-w-lg mx-auto px-5 py-10 space-y-6">
+      <div>
+        <h2 class="text-gold font-bold text-lg sm:text-xl leading-snug">
+          Kareena's Dry Cleaners &mdash; areas we serve
+        </h2>
+        <p class="text-white/75 text-sm mt-2 leading-relaxed">
+          Premium pickup and doorstep dry cleaning, laundry, and shoe care across Piska Nagri and nearby Ranchi neighborhoods.
+        </p>
+      </div>
+
+      <div>
+        <div class="text-xs font-bold tracking-[0.16em] text-white/50 uppercase mb-1.5">Store</div>
+        <p class="text-sm font-medium text-white/95">Check Post, Piska Nagri, Ranchi, Jharkhand</p>
+      </div>
+
+      <div>
+        <div class="text-xs font-bold tracking-[0.16em] text-white/50 uppercase mb-1.5">Pickup Areas</div>
+        <p class="text-sm text-white/80 leading-relaxed">
+          Piska Nagri / Check Post / Kathal More / Ratu Road / ITBP Campus / Daladali / Ring Road / Piska More / Harmu / Argora / Kanke Road
+        </p>
+      </div>
+
+      <div class="pt-2 border-t border-white/10 space-y-1.5 text-sm">
+        <p>
+          <span class="text-white/55">Phone:</span>
+          <a href="tel:+917013268710" class="text-gold font-semibold hover:underline ml-1">7013268710</a>
+        </p>
+        <p>
+          <span class="text-white/55">Email:</span>
+          <a href="mailto:Kareenacare.ranchi@gmail.com" class="text-white/90 hover:underline ml-1">Kareenacare.ranchi@gmail.com</a>
+        </p>
+      </div>
+
+      <div class="pt-4 border-t border-white/10 flex items-center justify-between text-xs text-white/50">
+        <span>&copy; <span id="yearSpan">2026</span> Kareena's Dry Cleaners</span>
+        <span class="text-gold font-semibold">Piska Nagri, Ranchi</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       RATE CARD MODAL ("VIEW PRICES")
+       ========================================================= -->
+  <div id="pricesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy/60 backdrop-blur-[2px]">
+    <div class="bg-white rounded-2xl w-full max-w-md max-h-[85vh] flex flex-col shadow-2xl overflow-hidden step-panel">
+      <div class="px-5 py-4 border-b border-gray-100 flex items-center justify-between bg-navy text-white">
+        <div>
+          <h3 class="font-bold text-lg">Standard Rate Card</h3>
+          <p class="text-xs text-gold">20% Off for New Customers</p>
+        </div>
+        <button id="closePricesBtn" type="button" class="p-1.5 rounded-lg text-white/80 hover:bg-white/10" aria-label="Close prices">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 overflow-y-auto space-y-5 text-sm">
+        <!-- Dry Clean -->
+        <div>
+          <h4 class="font-bold text-navy mb-2 uppercase text-xs tracking-wider">Dry Cleaning</h4>
+          <div class="divide-y divide-gray-100 border border-gray-200/80 rounded-xl overflow-hidden">
+            <div class="flex justify-between px-3.5 py-2.5"><span>Shirt / T-Shirt</span><span class="font-semibold text-navy">₹80</span></div>
+            <div class="flex justify-between px-3.5 py-2.5"><span>Trouser / Jeans</span><span class="font-semibold text-navy">₹90</span></div>
+            <div class="flex justify-between px-3.5 py-2.5"><span>Suit (2-Piece)</span><span class="font-semibold text-navy">₹280</span></div>
+            <div class="flex justify-between px-3.5 py-2.5"><span>Saree (Plain / Silk)</span><span class="font-semibold text-navy">₹180 – ₹300</span></div>
+            <div class="flex justify-between px-3.5 py-2.5"><span>Blanket (Single / Double)</span><span class="font-semibold text-navy">₹220 – ₹350</span></div>
+          </div>
+        </div>
+
+        <!-- Laundry -->
+        <div>
+          <h4 class="font-bold text-navy mb-2 uppercase text-xs tracking-wider">Laundry</h4>
+          <div class="divide-y divide-gray-100 border border-gray-200/80 rounded-xl overflow-hidden">
+            <div class="flex justify-between px-3.5 py-2.5"><span>Wash &amp; Fold (per kg)</span><span class="font-semibold text-navy">₹69</span></div>
+            <div class="flex justify-between px-3.5 py-2.5"><span>Wash &amp; Steam Iron (per kg)</span><span class="font-semibold text-navy">₹99</span></div>
+            <div class="flex justify-between px-3.5 py-2.5"><span>Steam Press (per garment)</span><span class="font-semibold text-navy">₹25</span></div>
+          </div>
+        </div>
+
+        <!-- Shoe Care -->
+        <div>
+          <h4 class="font-bold text-navy mb-2 uppercase text-xs tracking-wider">Shoe Care</h4>
+          <div class="divide-y divide-gray-100 border border-gray-200/80 rounded-xl overflow-hidden">
+            <div class="flex justify-between px-3.5 py-2.5"><span>Sneaker / Sports Shoe Clean</span><span class="font-semibold text-navy">₹250</span></div>
+            <div class="flex justify-between px-3.5 py-2.5"><span>Leather / Suede Deep Clean</span><span class="font-semibold text-navy">₹350</span></div>
+          </div>
+        </div>
+
+        <p class="text-xs text-gray-500 text-center">
+          *Final billing is confirmed after garment inspection at pickup.
+        </p>
+      </div>
+
+      <div class="p-4 border-t border-gray-100">
+        <button id="closePricesBottomBtn" type="button" class="w-full py-3 rounded-xl bg-navy text-white font-semibold text-sm hover:bg-navy-light transition">
+          Got it, Back to Booking
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       APPLICATION & FIREBASE FIRESTORE LOGIC (MODULAR v10+)
+       ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. FIREBASE CONFIGURATION
+    // Paste your Firebase project credentials below to save directly to Firestore.
+    // While placeholder values remain, bookings fall back gracefully to localStorage.
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isFirebaseConfigured =
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.startsWith("YOUR_") &&
+      firebaseConfig.projectId &&
+      !firebaseConfig.projectId.startsWith("YOUR_");
+
+    let db = null;
+    if (isFirebaseConfigured) {
+      try {
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+      } catch (err) {
+        console.error("Firebase initialization failed:", err);
+      }
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE
+    // =========================================================================
+    const state = {
+      currentStep: 1,
+      customerName: "",
+      phone: "",
+      address: "",
+      landmark: "",
+      dateMode: "tomorrow", // "today" | "tomorrow" | "custom"
+      pickupDate: "",       // YYYY-MM-DD
+      timeSlot: "",
+      services: [],
+      notes: ""
+    };
+
+    // Helper: format Date object to YYYY-MM-DD in local time
+    function toISODate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, "0");
+      const d = String(date.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    // Helper: format YYYY-MM-DD to readable string e.g. "Fri, 18 Dec 2026"
+    function formatReadableDate(iso) {
+      if (!iso) return "";
+      const [y, m, d] = iso.split("-").map(Number);
+      const dt = new Date(y, m - 1, d);
+      return dt.toLocaleDateString("en-IN", {
+        weekday: "short",
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    // Default date: Tomorrow (matching reference screenshot)
+    const today = new Date();
+    const tomorrow = new Date();
+    tomorrow.setDate(today.getDate() + 1);
+    state.pickupDate = toISODate(tomorrow);
+
+    // =========================================================================
+    // 3. DOM ELEMENTS
+    // =========================================================================
+    const formAlert = document.getElementById("formAlert");
+    const formAlertText = document.getElementById("formAlertText");
+
+    const stepperContainer = document.getElementById("stepperContainer");
+    const backStepBtn = document.getElementById("backStepBtn");
+    const stepPanels = {
+      1: document.getElementById("step1Panel"),
+      2: document.getElementById("step2Panel"),
+      3: document.getElementById("step3Panel")
+    };
+    const confirmationPanel = document.getElementById("confirmationPanel");
+
+    // Step 1 Inputs
+    const customerNameInput = document.getElementById("customerName");
+    const customerPhoneInput = document.getElementById("customerPhone");
+    const customerAddressInput = document.getElementById("customerAddress");
+    const customerLandmarkInput = document.getElementById("customerLandmark");
+
+    // Step 2 Controls
+    const dateTodayBtn = document.getElementById("dateTodayBtn");
+    const dateTomorrowBtn = document.getElementById("dateTomorrowBtn");
+    const dateCalendarBtn = document.getElementById("dateCalendarBtn");
+    const customDateInput = document.getElementById("customDateInput");
+    const selectedDateDisplay = document.getElementById("selectedDateDisplay");
+    const slotCards = document.querySelectorAll(".slot-card");
+
+    // Step 3 Controls
+    const servicePills = document.querySelectorAll(".service-pill");
+    const garmentNotesInput = document.getElementById("garmentNotes");
+    const autoOpenWaToggle = document.getElementById("autoOpenWaToggle");
+    const autoOpenWaNotice = document.getElementById("autoOpenWaNotice");
+    const submitBookingBtn = document.getElementById("submitBookingBtn");
+    const submitBtnText = document.getElementById("submitBtnText");
+
+    // Set min date on calendar input
+    customDateInput.min = toISODate(today);
+    customDateInput.value = state.pickupDate;
+    document.getElementById("yearSpan").textContent = String(today.getFullYear());
+
+    // =========================================================================
+    // 4. UI HELPERS
+    // =========================================================================
+    function showAlert(message, type = "error") {
+      formAlertText.textContent = message;
+      formAlert.className =
+        type === "error"
+          ? "mx-5 mb-3 px-4 py-3 rounded-xl text-sm font-medium border flex items-start gap-2.5 bg-red-50 text-red-800 border-red-200"
+          : "mx-5 mb-3 px-4 py-3 rounded-xl text-sm font-medium border flex items-start gap-2.5 bg-amber-50 text-amber-800 border-amber-200";
+      formAlert.classList.remove("hidden");
+    }
+
+    function hideAlert() {
+      formAlert.classList.add("hidden");
+    }
+
+    function renderStepper() {
+      backStepBtn.disabled = state.currentStep === 1;
+
+      for (let i = 1; i <= 3; i++) {
+        const circle = document.getElementById(`stepCircle${i}`);
+        const label = document.getElementById(`stepLabel${i}`);
+
+        if (i < state.currentStep) {
+          // Completed: solid navy circle with white checkmark
+          circle.className = "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 border-navy bg-navy text-white transition";
+          circle.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
+          label.className = "text-xs font-semibold mt-1.5 text-navy";
+        } else if (i === state.currentStep) {
+          // Active: white circle with crisp navy border
+          circle.className = "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 border-navy bg-white text-navy transition";
+          circle.textContent = String(i);
+          label.className = "text-xs font-bold mt-1.5 text-navy";
+        } else {
+          // Upcoming: subtle gray
+          circle.className = "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 border-gray-200 bg-white text-gray-400 transition";
+          circle.textContent = String(i);
+          label.className = "text-xs font-medium mt-1.5 text-gray-400";
+        }
+      }
+    }
+
+    function goToStep(stepNumber) {
+      hideAlert();
+      state.currentStep = stepNumber;
+
+      Object.values(stepPanels).forEach((p) => p.classList.add("hidden"));
+      confirmationPanel.classList.add("hidden");
+      stepperContainer.classList.remove("hidden");
+
+      stepPanels[stepNumber].classList.remove("hidden");
+      renderStepper();
+
+      if (stepNumber === 2) {
+        renderDateButtons();
+      } else if (stepNumber === 3) {
+        document.getElementById("summaryPreviewName").textContent = `${state.customerName} (${state.phone})`;
+        document.getElementById("summaryPreviewSlot").textContent = `${formatReadableDate(state.pickupDate)} • ${state.timeSlot}`;
+      }
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderDateButtons() {
+      const baseClass = "flex-1 py-3 px-4 rounded-xl font-semibold text-sm border-2 transition";
+      const activeClass = `${baseClass} border-navy bg-white text-navy shadow-sm`;
+      const inactiveClass = `${baseClass} border-gray-200 bg-white text-gray-600 hover:border-navy/30`;
+
+      dateTodayBtn.className = state.dateMode === "today" ? activeClass : inactiveClass;
+      dateTomorrowBtn.className = state.dateMode === "tomorrow" ? activeClass : inactiveClass;
+
+      dateCalendarBtn.className =
+        state.dateMode === "custom"
+          ? "h-full px-3.5 rounded-xl border-2 border-navy bg-white text-navy shadow-sm transition flex items-center justify-center"
+          : "h-full px-3.5 rounded-xl border-2 border-gray-200 bg-white text-navy hover:border-navy/40 transition flex items-center justify-center";
+
+      selectedDateDisplay.textContent = `Selected date: ${formatReadableDate(state.pickupDate)}`;
+    }
+
+    // =========================================================================
+    // 5. VALIDATION & STEP NAVIGATION
+    // =========================================================================
+    function validateStep1() {
+      const name = customerNameInput.value.trim();
+      const phone = customerPhoneInput.value.replace(/\D/g, "");
+      const address = customerAddressInput.value.trim();
+
+      if (name.length < 2) {
+        showAlert("Please enter your full name.");
+        customerNameInput.focus();
+        return false;
+      }
+      if (phone.length !== 10) {
+        showAlert("Please enter a valid 10-digit mobile number.");
+        customerPhoneInput.focus();
+        return false;
+      }
+      if (address.length < 8) {
+        showAlert("Please enter your complete pickup address in Piska Nagri, Ranchi.");
+        customerAddressInput.focus();
+        return false;
+      }
+
+      state.customerName = name;
+      state.phone = phone;
+      state.address = address;
+      state.landmark = customerLandmarkInput.value.trim();
+      return true;
+    }
+
+    function validateStep2() {
+      if (!state.pickupDate) {
+        showAlert("Please select a pickup date.");
+        return false;
+      }
+      if (!state.timeSlot) {
+        showAlert("Please tap a pickup time window to continue.");
+        return false;
+      }
+      return true;
+    }
+
+    // Stepper header clicks (allow jumping back freely, forward only if valid)
+    document.querySelectorAll("[data-goto-step]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = Number(btn.getAttribute("data-goto-step"));
+        if (target < state.currentStep) {
+          goToStep(target);
+        } else if (target === 2 && validateStep1()) {
+          goToStep(2);
+        } else if (target === 3 && validateStep1() && validateStep2()) {
+          goToStep(3);
+        }
+      });
+    });
+
+    backStepBtn.addEventListener("click", () => {
+      if (state.currentStep > 1) goToStep(state.currentStep - 1);
+    });
+
+    document.getElementById("toStep2Btn").addEventListener("click", () => {
+      if (validateStep1()) goToStep(2);
+    });
+
+    document.getElementById("toStep3Btn").addEventListener("click", () => {
+      if (validateStep2()) goToStep(3);
+    });
+
+    // Restrict phone input to digits only
+    customerPhoneInput.addEventListener("input", () => {
+      customerPhoneInput.value = customerPhoneInput.value.replace(/\D/g, "").slice(0, 10);
+    });
+
+    // Date Toggle Listeners
+    dateTodayBtn.addEventListener("click", () => {
+      state.dateMode = "today";
+      state.pickupDate = toISODate(today);
+      customDateInput.value = state.pickupDate;
+      renderDateButtons();
+    });
+
+    dateTomorrowBtn.addEventListener("click", () => {
+      state.dateMode = "tomorrow";
+      state.pickupDate = toISODate(tomorrow);
+      customDateInput.value = state.pickupDate;
+      renderDateButtons();
+    });
+
+    customDateInput.addEventListener("change", () => {
+      if (customDateInput.value) {
+        state.dateMode = "custom";
+        state.pickupDate = customDateInput.value;
+        renderDateButtons();
+      }
+    });
+
+    // Time Slot Selection Listeners
+    slotCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        hideAlert();
+        const chosen = card.getAttribute("data-slot");
+        state.timeSlot = chosen;
+
+        slotCards.forEach((c) => {
+          c.classList.remove("border-navy", "ring-2", "ring-navy/15", "bg-blue-50/30");
+          c.classList.add("border-gray-200/80", "bg-white");
+        });
+
+        card.classList.remove("border-gray-200/80", "bg-white");
+        card.classList.add("border-navy", "ring-2", "ring-navy/15", "bg-blue-50/30");
+      });
+    });
+
+    // Service Multi-Select Pill Listeners
+    servicePills.forEach((pill) => {
+      pill.addEventListener("click", () => {
+        hideAlert();
+        const service = pill.getAttribute("data-service");
+        const idx = state.services.indexOf(service);
+
+        if (idx === -1) {
+          state.services.push(service);
+          pill.classList.remove("border-gray-200", "bg-white", "text-navy");
+          pill.classList.add("border-navy", "bg-navy", "text-white", "shadow-sm");
+        } else {
+          state.services.splice(idx, 1);
+          pill.classList.remove("border-navy", "bg-navy", "text-white", "shadow-sm");
+          pill.classList.add("border-gray-200", "bg-white", "text-navy");
+        }
+      });
+    });
+
+    autoOpenWaToggle.addEventListener("change", () => {
+      if (autoOpenWaToggle.checked) {
+        autoOpenWaNotice.textContent =
+          "WhatsApp will open automatically with your pickup summary ready to send. If a mobile browser or popup blocker delays or blocks it, tap the button on the next screen for one-tap Send.";
+      } else {
+        autoOpenWaNotice.textContent =
+          "Auto-open is off. Your booking will still save, and you can tap Open WhatsApp Alert on the confirmation screen when ready.";
+      }
+    });
+
+    function buildWhatsAppAlertUrl(booking) {
+      const shopNumber = "917013268710";
+      const readableDate = formatReadableDate(booking.pickupDate);
+      const waMessage = [
+        `*New Pickup Booking - Kareena's Dry Cleaners*`,
+        `Booking ID: ${booking.bookingId}`,
+        `Name: ${booking.customerName}`,
+        `Phone: +91 ${booking.phone}`,
+        `Service: ${booking.services.join(", ")}`,
+        `Date: ${readableDate}`,
+        `Slot: ${booking.timeSlot}`,
+        `Address: ${booking.address}${booking.landmark ? ` (${booking.landmark})` : ""}`,
+        booking.notes ? `Notes: ${booking.notes}` : ""
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      return `https://wa.me/${shopNumber}?text=${encodeURIComponent(waMessage)}`;
+    }
+
+    function attemptAutoOpenWhatsApp(waUrl) {
+      if (!autoOpenWaToggle.checked) {
+        return { opened: false, disabledByToggle: true };
+      }
+
+      try {
+        const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
+        if (!popup || popup.closed || typeof popup.closed === "undefined") {
+          return { opened: false, disabledByToggle: false };
+        }
+        return { opened: true, disabledByToggle: false };
+      } catch (err) {
+        console.warn("Automatic WhatsApp window open blocked or delayed:", err);
+        return { opened: false, disabledByToggle: false };
+      }
+    }
+
+    // =========================================================================
+    // 6. SUBMIT BOOKING (FIRESTORE + LOCALSTORAGE FALLBACK)
+    // =========================================================================
+    function generateBookingId() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `KDC-${rand}`;
+    }
+
+    submitBookingBtn.addEventListener("click", async () => {
+      hideAlert();
+      if (state.services.length === 0) {
+        showAlert("Please select at least one service (Dry Clean, Laundry, or Shoes).");
+        return;
+      }
+
+      state.notes = garmentNotesInput.value.trim();
+      const bookingId = generateBookingId();
+
+      const bookingPayload = {
+        bookingId,
+        customerName: state.customerName,
+        phone: state.phone,
+        address: state.address,
+        landmark: state.landmark,
+        pickupDate: state.pickupDate,
+        timeSlot: state.timeSlot,
+        services: [...state.services],
+        notes: state.notes,
+        status: "pending_confirmation",
+        createdAt: new Date().toISOString()
+      };
+
+      submitBookingBtn.disabled = true;
+      submitBtnText.textContent = "Saving Pickup Request...";
+
+      let savedLocation = "firebase";
+      if (db) {
+        try {
+          await addDoc(collection(db, "pickup_bookings"), {
+            ...bookingPayload,
+            createdAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.error("Firestore save error, falling back to localStorage:", err);
+          savedLocation = "local";
+        }
+      } else {
+        savedLocation = "local";
+      }
+
+      if (savedLocation === "local") {
+        try {
+          const existing = JSON.parse(localStorage.getItem("kareenas_pickup_bookings") || "[]");
+          existing.unshift(bookingPayload);
+          localStorage.setItem("kareenas_pickup_bookings", JSON.stringify(existing));
+        } catch (e) {
+          console.error("localStorage fallback error:", e);
+        }
+      }
+
+      submitBookingBtn.disabled = false;
+      submitBtnText.textContent = "Confirm Pickup Request";
+
+      const waUrl = buildWhatsAppAlertUrl(bookingPayload);
+      const waAttempt = attemptAutoOpenWhatsApp(waUrl);
+
+      showConfirmation(bookingPayload, savedLocation, waUrl, waAttempt);
+    });
+
+    function showConfirmation(booking, savedLocation, waUrl, waAttempt) {
+      Object.values(stepPanels).forEach((p) => p.classList.add("hidden"));
+      stepperContainer.classList.add("hidden");
+      confirmationPanel.classList.remove("hidden");
+
+      const readableDate = formatReadableDate(booking.pickupDate);
+      document.getElementById("confirmBookingId").textContent = booking.bookingId;
+      document.getElementById("confirmName").textContent = booking.customerName;
+      document.getElementById("confirmPhone").textContent = `+91 ${booking.phone}`;
+      document.getElementById("confirmAddress").textContent = booking.landmark
+        ? `${booking.address} (${booking.landmark})`
+        : booking.address;
+      document.getElementById("confirmDate").textContent = readableDate;
+      document.getElementById("confirmSlot").textContent = booking.timeSlot;
+      document.getElementById("confirmServices").textContent = booking.services.join(", ");
+
+      const notesRow = document.getElementById("confirmNotesRow");
+      if (booking.notes) {
+        document.getElementById("confirmNotes").textContent = booking.notes;
+        notesRow.classList.remove("hidden");
+      } else {
+        notesRow.classList.add("hidden");
+      }
+
+      const badge = document.getElementById("storageStatusBadge");
+      if (savedLocation === "firebase") {
+        badge.textContent = "Saved to Firebase Firestore";
+        badge.className = "inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+      } else {
+        badge.textContent = "Saved locally (Demo mode — add Firebase config to sync)";
+        badge.className = "inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200";
+      }
+
+      const fallbackNotice = document.getElementById("whatsappPopupFallbackNotice");
+      if (waAttempt && !waAttempt.opened && !waAttempt.disabledByToggle) {
+        fallbackNotice.classList.remove("hidden");
+      } else {
+        fallbackNotice.classList.add("hidden");
+      }
+
+      document.getElementById("confirmWhatsappBtn").href = waUrl;
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("bookAnotherBtn").addEventListener("click", () => {
+      state.timeSlot = "";
+      state.services = [];
+      state.notes = "";
+      garmentNotesInput.value = "";
+
+      slotCards.forEach((c) => {
+        c.classList.remove("border-navy", "ring-2", "ring-navy/15", "bg-blue-50/30");
+        c.classList.add("border-gray-200/80", "bg-white");
+      });
+      servicePills.forEach((p) => {
+        p.classList.remove("border-navy", "bg-navy", "text-white", "shadow-sm");
+        p.classList.add("border-gray-200", "bg-white", "text-navy");
+      });
+
+      goToStep(1);
+    });
+
+    // =========================================================================
+    // 7. DRAWER & RATE CARD MODAL LOGIC
+    // =========================================================================
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    const menuToggleBtn = document.getElementById("menuToggleBtn");
+    const menuCloseBtn = document.getElementById("menuCloseBtn");
+
+    function openDrawer() {
+      drawerBackdrop.classList.remove("hidden");
+      requestAnimationFrame(() => {
+        drawerBackdrop.classList.remove("opacity-0");
+        mobileDrawer.classList.remove("translate-x-full");
+      });
+      menuToggleBtn.setAttribute("aria-expanded", "true");
+    }
+
+    function closeDrawer() {
+      drawerBackdrop.classList.add("opacity-0");
+      mobileDrawer.classList.add("translate-x-full");
+      setTimeout(() => drawerBackdrop.classList.add("hidden"), 200);
+      menuToggleBtn.setAttribute("aria-expanded", "false");
+    }
+
+    menuToggleBtn.addEventListener("click", openDrawer);
+    menuCloseBtn.addEventListener("click", closeDrawer);
+    drawerBackdrop.addEventListener("click", closeDrawer);
+
+    const pricesModal = document.getElementById("pricesModal");
+    function openPricesModal() {
+      closeDrawer();
+      pricesModal.classList.remove("hidden");
+      pricesModal.classList.add("flex");
+    }
+    function closePricesModal() {
+      pricesModal.classList.add("hidden");
+      pricesModal.classList.remove("flex");
+    }
+
+    document.getElementById("viewPricesBtn").addEventListener("click", openPricesModal);
+    document.getElementById("closePricesBtn").addEventListener("click", closePricesModal);
+    document.getElementById("closePricesBottomBtn").addEventListener("click", closePricesModal);
+    pricesModal.addEventListener("click", (e) => {
+      if (e.target === pricesModal) closePricesModal();
+    });
+
+    document.querySelectorAll('[data-action="scroll-booking"]').forEach((el) => {
+      el.addEventListener("click", () => {
+        closeDrawer();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    document.querySelectorAll('[data-action="open-prices"]').forEach((el) => {
+      el.addEventListener("click", openPricesModal);
+    });
+
+    // Initialize initial UI state
+    renderStepper();
+    renderDateButtons();
+  </script>
+</body>
+</html>
