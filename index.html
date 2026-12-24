@@ -718,9 +718,7 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     // =========================================================================
-    // 1. FIREBASE CONFIGURATION
-    // Paste your Firebase project credentials below to save directly to Firestore.
-    // While placeholder values remain, bookings fall back gracefully to localStorage.
+    // 1. FIREBASE & GOOGLE APPS SCRIPT CONFIGURATION
     // =========================================================================
     const firebaseConfig = {
       apiKey: "AIzaSyBF9eV-N2VX9WeBc9XsSEsnJZvO6eikPA0",
@@ -730,6 +728,9 @@
       messagingSenderId: "851082194529",
       appId: "1:851082194529:web:23401d0643af91e5740420"
     };
+
+    // Paste your deployed Google Apps Script Web App (/exec) URL below:
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwiaV9eE3XtM9p9Tldutob8FEKsIFcIRro4OTNrfKznDwBNYntUHyehxXsQW5FrqXJ9/exec";
 
     const isFirebaseConfigured =
       firebaseConfig.apiKey &&
@@ -856,17 +857,14 @@
         const label = document.getElementById(`stepLabel${i}`);
 
         if (i < state.currentStep) {
-          // Completed: solid navy circle with white checkmark
           circle.className = "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 border-navy bg-navy text-white transition";
           circle.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>`;
           label.className = "text-xs font-semibold mt-1.5 text-navy";
         } else if (i === state.currentStep) {
-          // Active: white circle with crisp navy border
           circle.className = "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 border-navy bg-white text-navy transition";
           circle.textContent = String(i);
           label.className = "text-xs font-bold mt-1.5 text-navy";
         } else {
-          // Upcoming: subtle gray
           circle.className = "w-9 h-9 rounded-full flex items-center justify-center text-sm font-bold border-2 border-gray-200 bg-white text-gray-400 transition";
           circle.textContent = String(i);
           label.className = "text-xs font-medium mt-1.5 text-gray-400";
@@ -954,7 +952,6 @@
       return true;
     }
 
-    // Stepper header clicks (allow jumping back freely, forward only if valid)
     document.querySelectorAll("[data-goto-step]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = Number(btn.getAttribute("data-goto-step"));
@@ -980,12 +977,10 @@
       if (validateStep2()) goToStep(3);
     });
 
-    // Restrict phone input to digits only
     customerPhoneInput.addEventListener("input", () => {
       customerPhoneInput.value = customerPhoneInput.value.replace(/\D/g, "").slice(0, 10);
     });
 
-    // Date Toggle Listeners
     dateTodayBtn.addEventListener("click", () => {
       state.dateMode = "today";
       state.pickupDate = toISODate(today);
@@ -1008,7 +1003,6 @@
       }
     });
 
-    // Time Slot Selection Listeners
     slotCards.forEach((card) => {
       card.addEventListener("click", () => {
         hideAlert();
@@ -1025,7 +1019,6 @@
       });
     });
 
-    // Service Multi-Select Pill Listeners
     servicePills.forEach((pill) => {
       pill.addEventListener("click", () => {
         hideAlert();
@@ -1092,7 +1085,32 @@
     }
 
     // =========================================================================
-    // 6. SUBMIT BOOKING (FIRESTORE + LOCALSTORAGE FALLBACK)
+    // 6. EMAIL ALERT VIA GOOGLE APPS SCRIPT
+    // =========================================================================
+    async function sendEmailAlert(booking) {
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === "https://script.google.com/macros/s/AKfycbwiaV9eE3XtM9p9Tldutob8FEKsIFcIRro4OTNrfKznDwBNYntUHyehxXsQW5FrqXJ9/exec") {
+        return;
+      }
+
+      try {
+        await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify({
+            ...booking,
+            readableDate: formatReadableDate(booking.pickupDate)
+          })
+        });
+      } catch (err) {
+        console.warn("Email alert request skipped:", err);
+      }
+    }
+
+    // =========================================================================
+    // 7. SUBMIT BOOKING (FIRESTORE + EMAIL ALERT + WHATSAPP)
     // =========================================================================
     function generateBookingId() {
       const rand = Math.floor(1000 + Math.random() * 9000);
@@ -1150,6 +1168,9 @@
           console.error("localStorage fallback error:", e);
         }
       }
+
+      // Send silent email alert even if the customer closes WhatsApp
+      await sendEmailAlert(bookingPayload);
 
       submitBookingBtn.disabled = false;
       submitBtnText.textContent = "Confirm Pickup Request";
@@ -1224,7 +1245,7 @@
     });
 
     // =========================================================================
-    // 7. DRAWER & RATE CARD MODAL LOGIC
+    // 8. DRAWER & RATE CARD MODAL LOGIC
     // =========================================================================
     const mobileDrawer = document.getElementById("mobileDrawer");
     const drawerBackdrop = document.getElementById("drawerBackdrop");
